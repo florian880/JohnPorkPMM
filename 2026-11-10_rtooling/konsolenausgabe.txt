@@ -16,26 +16,26 @@
 
 > # Ordner bestimmen: funktioniert, egal ob das Arbeitsverzeichnis
 > # der Repo-Ordner oder dieser Aufgaben-Ordner ist
-> ordner <- if (file.exists("betriebsdaten.csv")) "." else "2026-11-10_rtooling"
+> ordner <- if (file.exists("daten/betriebsdaten.csv")) "." else "2026-11-10_rtooling"
 
 > # -------------------------------------------------------------
 > # 1. CSV einlesen
 > # -------------------------------------------------------------
 > betriebsdaten <- read_csv(
-+   file.path(ordner, "betriebsdaten.csv"),
++   file.path(ordner, "daten", "betriebsdaten.csv"),
 +   col_types = cols(
 +     maschine = col_factor(),
 +     charge   = col_integer(),
 +     masse_mm = col_double()
 +   )
 + )
-indexing betriebsdaten.csv [=======================] 17.97MB/s, eta:  0s                                                                        
+indexing betriebsdaten.csv [============================] 539.90kB/s, eta:  0s                                                                              
 > glimpse(betriebsdaten)                 # 120 Zeilen, 3 Spalten
 Rows: 120
 Columns: 3
-$ maschine <fct> M1, M1, M1, M1, M2, M2, M2, M2, M3, M3, M3, M3, M1, M…
-$ charge   <int> 101, 101, 101, 101, 101, 101, 101, 101, 101, 101, 101…
-$ masse_mm <dbl> 10.00, 10.02, 9.92, 10.03, 9.96, 9.92, 9.94, 9.97, 10…
+$ maschine <fct> M1, M1, M1, M1, M2, M2, M2, M2, M3, M3, M3, M3, M1, M1, M1,…
+$ charge   <int> 101, 101, 101, 101, 101, 101, 101, 101, 101, 101, 101, 101,…
+$ masse_mm <dbl> 10.00, 10.02, 9.92, 10.03, 9.96, 9.92, 9.94, 9.97, 10.03, 1…
 
 > sum(is.na(betriebsdaten$masse_mm))     # 4 fehlende Messwerte
 [1] 4
@@ -93,7 +93,7 @@ $ masse_mm <dbl> 10.00, 10.02, 9.92, 10.03, 9.96, 9.92, 9.94, 9.97, 10…
 [1] "Rohdaten"            "Kennzahlen_Maschine" "Kennzahlen_Charge"  
 
 > kontrolle <- read_excel(excel_datei, sheet = "Rohdaten")
--/                                                                      /                                                                      -                                                                      
+-/                                                                            /                                                                            -                                                                            
 > nrow(kontrolle) == nrow(betriebsdaten) # TRUE -> alle Zeilen drin
 [1] TRUE
 

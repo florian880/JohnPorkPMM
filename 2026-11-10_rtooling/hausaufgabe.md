@@ -15,7 +15,7 @@ dahingehend, dass CSV eingelesen und im Excel-Format ausgegeben wird.
 | `csv_to_excel.R` | Skript: CSV einlesen → Kennzahlen → Excel schreiben → Kontrolle |
 | `betriebsdaten.xlsx` | Ergebnis (entsteht beim Ausführen des Skripts) |
 | `konsolenausgabe.txt` | Dokumentation: vollständige RStudio-Konsolenausgabe eines sauberen Durchlaufs |
-| `eingaben_konsole.Rhistory` | die Befehle, die ich in der Console eingegeben habe (Beleg für den Testlauf) |
+| `eingaben_konsole.Rhistory` | die Befehle, die ich in der Console eingegeben habe (Beleg für den Testlauf; die ersten 5 Zeilen stammen vom Setup-Testlauf in derselben RStudio-Sitzung) |
 
 ## Interpretation der Aufgabe
 
