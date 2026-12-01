@@ -3,8 +3,9 @@
 Persönliches PMM-Repo von Florian Benes, 4AHWIT (Gruppe x), HTL Spengergasse.
 Unterlagen und Angaben: [GRG-PMM](https://github.com/georgernstgraf/GRG-PMM)
 
-## Hausübungen
+## Hausübungen und Schulübungen
 
+- 2026-12-01: Schulübung Excel – verschachtelte WENN-Funktion (gerade / ungerade) → [2026-12-01_excel_wenn_gerade_ungerade/](./2026-12-01_excel_wenn_gerade_ungerade/)
 - 2026-11-17: Selbststudium t-Test (KM7-01 Mittelwertsvergleich) → [2026-11-17_selbststudium_t_test/](./2026-11-17_selbststudium_t_test/)
 - 2026-11-10_rtooling: Betriebsdaten als CSV einlesen und im Excel-Format ins R-Projekt zurückschreiben (writexl) → [2026-11-10_rtooling/](./2026-11-10_rtooling/)
 - 2026-10-20: HÜ Verschwörungstheorien (letzte Stunde vor den Herbstferien) → [2026-10-20_verschwoerungstheorien/](./2026-10-20_verschwoerungstheorien/)
