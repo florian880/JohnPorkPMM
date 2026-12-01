@@ -24,8 +24,12 @@ glimpse(penguins)
 dim(penguins)
 
 # 5. Git installiert + konfiguriert
+# R/RStudio setzt HOME unter Windows auf "Dokumente" - Git sucht seine
+# globale Konfiguration (.gitconfig) aber im Benutzerordner. Darum wird
+# die Datei direkt im Benutzerordner abgefragt.
+gitconfig <- file.path(Sys.getenv("USERPROFILE"), ".gitconfig")
 system2("git", "--version", stdout = TRUE)
-system2("git", c("config", "user.name"), stdout = TRUE)
+system2("git", c("config", "--file", shQuote(gitconfig), "user.name"), stdout = TRUE)
 
 # 6. Eigenes Repo geklont: git remote -v zeigt JohnPorkPMM
 system2("git", c("remote", "-v"), stdout = TRUE)
