@@ -12,13 +12,13 @@ library(readxl)   # Excel wieder einlesen (Kontrolle)
 
 # Ordner bestimmen: funktioniert, egal ob das Arbeitsverzeichnis
 # der Repo-Ordner oder dieser Aufgaben-Ordner ist
-ordner <- if (file.exists("betriebsdaten.csv")) "." else "2026-11-10_rtooling"
+ordner <- if (file.exists("daten/betriebsdaten.csv")) "." else "2026-11-10_rtooling"
 
 # -------------------------------------------------------------
 # 1. CSV einlesen
 # -------------------------------------------------------------
 betriebsdaten <- read_csv(
-  file.path(ordner, "betriebsdaten.csv"),
+  file.path(ordner, "daten", "betriebsdaten.csv"),
   col_types = cols(
     maschine = col_factor(),
     charge   = col_integer(),
