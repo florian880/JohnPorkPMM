@@ -1,6 +1,6 @@
 # Hausaufgabe UE 1 — Daten visualisieren
 
-Name: Florian Benes &nbsp;&nbsp;&nbsp; Abgabe: _____________
+Name: Florian Benes &nbsp;&nbsp;&nbsp; Abgabe: 28.10.2026 (Skript + Testlauf nachgereicht 16.–17.11.2026)
 
 **Lektüre:** R4DS 2e, [Kap. 1 Data visualization](https://r4ds.hadley.nz/data-visualize.html)
 und [Kap. 2 Workflow: basics](https://r4ds.hadley.nz/workflow-basics.html) —
@@ -37,9 +37,9 @@ ggplot(penguins,
   geom_point() +
   labs(x = "Flossengröße (mm)", y = "Körpermasse (g)")
 ```
-![Zielplot: Flossengröße vs. Körpermasse nach Art](Screenshot%202026-10-12%20140219.png)
-- Steigt die Körpermasse mit der Flossengröße für **alle drei Arten**? Körpermasse steigt mit Flossengröße
-- Welche Art ist am schwersten? Gentoo
+![Zielplot: Flossengröße vs. Körpermasse nach Art](sa01_zielplot.png)
+- Steigt die Körpermasse mit der Flossengröße für **alle drei Arten**? Ja – bei allen drei Arten (Adelie, Chinstrap, Gentoo) steigt die Körpermasse mit der Flossengröße, die Punktwolke jeder Art läuft nach rechts oben.
+- Welche Art ist am schwersten? Gentoo (größte Flossen und klar die höchste Körpermasse, großteils über 4500 g).
 
 ---
 
@@ -54,7 +54,7 @@ ggplot(penguins, aes(x = species, y = body_mass_g, color = species)) + geom_poin
 
 Vorhersage: erste Zeile alles rot(colour=rot), zweite nach species eingefärbt(color=species)
 
-<br>R-Ergebnis (ausführen und vergleichen): Alle Punkte sind rot.  
+<br>R-Ergebnis (ausführen und vergleichen): Vorhersage stimmt. Erste Zeile: alle Punkte rot, keine Legende – `color = "red"` steht außerhalb von `aes()` und ist eine feste Einstellung. Zweite Zeile: jede Art hat eine eigene Farbe plus Legende – `color = species` steht in `aes()` und ist ein Mapping auf eine Spalte.  
 ![Alle Punkte rot (color = "red" in geom_point)](Screenshot%202026-10-13%20001856.png)
 
 **b)** Was passiert, wenn du das `+` an den Zeilenanfang stellst?
@@ -66,7 +66,7 @@ ggplot(penguins, aes(x = body_mass_g))
 
 Vorhersage: funktioniert nicht
 
-<br>R-Ergebnis: Hat tatsächlich nicht funktioniert ---> Fehler
+<br>R-Ergebnis: Vorhersage stimmt, es kommt ein Fehler. Die erste Zeile ist für R schon ein fertiger Befehl (leeres Koordinatensystem), die zweite Zeile beginnt mit `+` und R meldet: *Cannot use `+` with a single argument. Did you accidentally put `+` on a new line?*
 
 ---
 
@@ -77,7 +77,7 @@ Streudiagramm mit sinnvollen `labs()`-Achsentiteln. Ergänze `geom_smooth()`.
 
 - Deine Frage (in einem Satz): Hängt die Schnabellänge der Pinguine mit ihrer Körpermasse zusammen?
 - Was zeigt der Plot? (2 Sätze): Pinguine mit längerem Schnabel sind im Durchschnitt schwerer. Der Trend ist klar steigend, auch wenn die Punkte etwas streuen.
-![Schnabellänge vs. Körpermasse mit geom_smooth](Screenshot%202026-10-13%20003341.png)
+![Schnabellänge vs. Körpermasse mit geom_smooth](sa01_eigene_frage.png)
 
 ---
 
