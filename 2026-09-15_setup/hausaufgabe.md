@@ -39,6 +39,6 @@ Punkt 7 (Lektion im Browser geöffnet) lässt sich nicht im Skript belegen.
 | `setup_check.R` | Prüfskript |
 | `zielplot_flosse_masse.png` | vom Skript gespeicherter Ziel-Plot |
 | `konsolenausgabe.txt` | RStudio-Konsolenausgabe eines Durchlaufs |
-| `eingaben_konsole.Rhistory` | meine Eingaben in der Console (Beleg für den Testlauf) |
+| `eingaben_konsole.Rhistory` | meine Eingaben in der Console (Beleg für den Testlauf; enthält alle Läufe dieser RStudio-Sitzung – die Konsolenausgabe stammt vom letzten Lauf, nach der Korrektur der Git-Abfrage) |
 
 Hinweis: Die Setup-HÜ wurde im September erledigt; dieser Ordner mit dem Nachweis wurde am 01.12.2026 nachgereicht.

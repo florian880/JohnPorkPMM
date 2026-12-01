@@ -1,0 +1,70 @@
+
+> # =============================================================
+> # 2026-09-15 Setup-HÜ – Nachweis der Installation
+> # Florian Benes, 4AHWIT (x), Prozessmanagement (Statistik)
+> # Prüft die Punkte der HÜ-Kontrolle vom 2026-09-22
+> # (GRG-PMM/4ahwit-x/2026-09-22_git_vscode_Rstudio_installation/2026-09-22_hue-kontrolle.md)
+> # =============================================================
+> # Einmalig installieren (falls noch nicht vorhanden):
+> # install.packages(c("tidyverse", "palmerpenguins"))
+> 
+> # 1. R installiert
+> R.version.string
+[1] "R version 4.6.2 (2026-10-29 ucrt)"
+
+> # 2. RStudio installiert (nur in RStudio verfügbar)
+> if (requireNamespace("rstudioapi", quietly = TRUE) && rstudioapi::isAvailable()) {
++   rstudioapi::versionInfo()$version
++ }
+[1] ‘2026.10.1.239’
+
+> # 3. tidyverse + palmerpenguins laden – ohne Fehler
+> library(tidyverse)
+
+> library(palmerpenguins)
+
+> # 4. Daten-Verifikation: erwartet 344 Zeilen, 8 Spalten
+> glimpse(penguins)
+Rows: 344
+Columns: 8
+$ species           <fct> Adelie, Adelie, Adelie, Adelie, Adelie, Adelie, Ad…
+$ island            <fct> Torgersen, Torgersen, Torgersen, Torgersen, Torger…
+$ bill_length_mm    <dbl> 39.1, 39.5, 40.3, NA, 36.7, 39.3, 38.9, 39.2, 34.1…
+$ bill_depth_mm     <dbl> 18.7, 17.4, 18.0, NA, 19.3, 20.6, 17.8, 19.6, 18.1…
+$ flipper_length_mm <int> 181, 186, 195, NA, 193, 190, 181, 195, 193, 190, 1…
+$ body_mass_g       <int> 3750, 3800, 3250, NA, 3450, 3650, 3625, 4675, 3475…
+$ sex               <fct> male, female, female, NA, female, male, female, ma…
+$ year              <int> 2007, 2007, 2007, 2007, 2007, 2007, 2007, 2007, 20…
+
+> dim(penguins)
+[1] 344   8
+
+> # 5. Git installiert + konfiguriert
+> # R/RStudio setzt HOME unter Windows auf "Dokumente" - Git sucht seine
+> # globale Konfiguration (.gitconfig) aber im Benutzerordner. Darum wird
+> # die Datei direkt im Benutzerordner abgefragt.
+> gitconfig <- file.path(Sys.getenv("USERPROFILE"), ".gitconfig")
+
+> system2("git", "--version", stdout = TRUE)
+[1] "git version 2.55.0.windows.3"
+
+> system2("git", c("config", "--file", shQuote(gitconfig), "user.name"), stdout = TRUE)
+[1] "Florian"
+
+> # 6. Eigenes Repo geklont: git remote -v zeigt JohnPorkPMM
+> system2("git", c("remote", "-v"), stdout = TRUE)
+[1] "origin\thttps://github.com/florian880/JohnPorkPMM.git (fetch)"
+[2] "origin\thttps://github.com/florian880/JohnPorkPMM.git (push)" 
+
+> # 8. Ziel-Plot aus Lektion SA-01: Flosse vs. Masse, eingefärbt nach Art
+> # Hinweis: 2 Pinguine haben keine Messwerte -> Warnung "Removed 2 rows"
+> # ist erwartet und kein Fehler. Darum werden sie vorher herausgefiltert.
+> ziel_plot <- penguins |>
++   filter(!is.na(flipper_length_mm), !is.na(body_mass_g)) |>
++   ggplot(aes(x = flipper_length_mm, y = body_mass_g, color = species)) +
++   geom_point() +
++   labs(x = "Flossenlänge (mm)", y = "Körpermasse (g)", color = "Art")
+
+> ziel_plot
+
+> ggsave("zielplot_flosse_masse.png", ziel_plot, width = 7, height = 5)
