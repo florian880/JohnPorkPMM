@@ -5,6 +5,7 @@ Unterlagen und Angaben: [GRG-PMM](https://github.com/georgernstgraf/GRG-PMM)
 
 ## Hausübungen und Schulübungen
 
+- 2026-12-01 (fällig 2026-12-15): HÜ Chi-Quadrat – R-Projekt bis `tab` + Chi-Quadrat-Tabelle im Excel → [2026-12-15__chisq_hue/](./2026-12-15__chisq_hue/)
 - 2026-12-01: Schulübung Excel – verschachtelte WENN-Funktion (gerade / ungerade) → [2026-12-01_excel_wenn_gerade_ungerade/](./2026-12-01_excel_wenn_gerade_ungerade/)
 - 2026-11-17: Selbststudium t-Test (KM7-01 Mittelwertsvergleich) → [2026-11-17_selbststudium_t_test/](./2026-11-17_selbststudium_t_test/)
 - 2026-11-10_rtooling: Betriebsdaten als CSV einlesen und im Excel-Format ins R-Projekt zurückschreiben (writexl) → [2026-11-10_rtooling/](./2026-11-10_rtooling/)
